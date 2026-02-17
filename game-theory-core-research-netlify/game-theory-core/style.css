@@ -1,0 +1,31 @@
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color-scheme:dark;}
+body{margin:0;background:#0b0f14;color:#e9eef5;}
+.wrap{max-width:1100px;margin:0 auto;padding:18px;}
+.title-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+h1{margin:0;font-size:28px;}
+.badge{border:1px solid #2b3b58;padding:6px 10px;border-radius:999px;background:#121a24;opacity:.92;}
+.sub{margin:8px 0 0;opacity:.86;}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.tab{background:#121a24;border:1px solid #1f2a3a;color:#e9eef5;padding:8px 12px;border-radius:12px;cursor:pointer;}
+.tab.active{border-color:#4b6aa3;}
+.panel{display:none;}
+.panel.show{display:block;}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px;}
+@media (min-width:980px){.grid2{grid-template-columns:1fr 1fr;}}
+.card{background:#121a24;border:1px solid #1f2a3a;border-radius:14px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.25);}
+h2{margin:0 0 8px;font-size:18px;}
+.muted{opacity:.82;}
+.hint{margin-top:10px;font-size:13px;opacity:.85;}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px;}
+button{background:#223048;border:1px solid #2b3b58;color:#e9eef5;padding:8px 10px;border-radius:12px;cursor:pointer;}
+button:hover{filter:brightness(1.12);}
+label select,label input{margin-left:6px;background:#0b0f14;color:#e9eef5;border:1px solid #25344d;border-radius:10px;padding:6px 8px;}
+label input{width:110px;}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;}
+.out{background:#0f151f;border:1px solid #233248;border-radius:12px;padding:12px;min-height:240px;white-space:pre-wrap;}
+.matrix2{display:grid;grid-template-columns:120px 1fr 1fr;gap:8px;margin-top:10px;}
+.matrix3{display:grid;grid-template-columns:120px 1fr 1fr 1fr;gap:8px;margin-top:10px;}
+.label{display:flex;align-items:center;justify-content:center;opacity:.9;}
+.cell{border:1px solid #233248;border-radius:12px;padding:10px;display:flex;gap:8px;justify-content:center;background:#0f151f;}
+.cell input{width:70px;background:#0b0f14;color:#e9eef5;border:1px solid #25344d;border-radius:10px;padding:6px 8px;}
+.foot{opacity:.7;padding-bottom:24px;}

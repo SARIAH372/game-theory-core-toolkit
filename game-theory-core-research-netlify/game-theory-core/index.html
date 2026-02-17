@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Game Theory Core Toolkit (Research Grade)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="wrap">
+    <div class="title-row">
+      <h1>Game Theory Core Toolkit</h1>
+      <span class="badge">Research-grade • Static • Netlify</span>
+    </div>
+    <p class="sub">
+      Normal-form games (2×2 & 3×3): Nash equilibria (pure & mixed), correlated equilibrium (LP),
+      dominance, welfare frontiers, evolutionary dynamics, ESS checks, and a reproducible report exporter.
+    </p>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="tab2x2">2×2</button>
+      <button class="tab" data-tab="tab3x3">3×3</button>
+      <button class="tab" data-tab="tabCE">Correlated Eq</button>
+      <button class="tab" data-tab="tabDyn">Dynamics + ESS</button>
+      <button class="tab" data-tab="tabReport">Report</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="panel show" id="tab2x2">
+      <div class="grid2">
+        <div class="card">
+          <h2>2×2 Game Input</h2>
+          <p class="muted">Each cell is <span class="mono">(Row payoff, Col payoff)</span>.</p>
+
+          <div class="matrix2">
+            <div class="corner"></div>
+            <div class="label">Col: L</div>
+            <div class="label">Col: R</div>
+
+            <div class="label">Row: U</div>
+            <div class="cell">
+              <input id="a11" type="number" step="0.1" />, <input id="b11" type="number" step="0.1" />
+            </div>
+            <div class="cell">
+              <input id="a12" type="number" step="0.1" />, <input id="b12" type="number" step="0.1" />
+            </div>
+
+            <div class="label">Row: D</div>
+            <div class="cell">
+              <input id="a21" type="number" step="0.1" />, <input id="b21" type="number" step="0.1" />
+            </div>
+            <div class="cell">
+              <input id="a22" type="number" step="0.1" />, <input id="b22" type="number" step="0.1" />
+            </div>
+          </div>
+
+          <div class="row">
+            <button id="btn2PD">Prisoner’s Dilemma</button>
+            <button id="btn2MP">Matching Pennies</button>
+            <button id="btn2Stag">Stag Hunt</button>
+            <button id="btn2Share">Copy share link</button>
+            <button id="btn2Reset">Reset</button>
+          </div>
+
+          <div class="hint">
+            Research checks: mixed Nash is verified by best-response inequalities; ESS checks appear in the Dynamics + ESS tab for symmetric games.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2×2 Nash + Diagnostics</h2>
+          <pre id="out2" class="mono out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab3x3">
+      <div class="grid2">
+        <div class="card">
+          <h2>3×3 Game Input</h2>
+          <p class="muted">
+            Actions: Row <span class="mono">A,B,C</span> vs Col <span class="mono">X,Y,Z</span>.
+            Each cell is <span class="mono">(Row, Col)</span>.
+          </p>
+
+          <div class="matrix3">
+            <div class="corner"></div>
+            <div class="label">Col: X</div>
+            <div class="label">Col: Y</div>
+            <div class="label">Col: Z</div>
+
+            <div class="label">Row: A</div>
+            <div class="cell"><input id="A11" type="number" step="0.1" />, <input id="B11" type="number" step="0.1" /></div>
+            <div class="cell"><input id="A12" type="number" step="0.1" />, <input id="B12" type="number" step="0.1" /></div>
+            <div class="cell"><input id="A13" type="number" step="0.1" />, <input id="B13" type="number" step="0.1" /></div>
+
+            <div class="label">Row: B</div>
+            <div class="cell"><input id="A21" type="number" step="0.1" />, <input id="B21" type="number" step="0.1" /></div>
+            <div class="cell"><input id="A22" type="number" step="0.1" />, <input id="B22" type="number" step="0.1" /></div>
+            <div class="cell"><input id="A23" type="number" step="0.1" />, <input id="B23" type="number" step="0.1" /></div>
+
+            <div class="label">Row: C</div>
+            <div class="cell"><input id="A31" type="number" step="0.1" />, <input id="B31" type="number" step="0.1" /></div>
+            <div class="cell"><input id="A32" type="number" step="0.1" />, <input id="B32" type="number" step="0.1" /></div>
+            <div class="cell"><input id="A33" type="number" step="0.1" />, <input id="B33" type="number" step="0.1" /></div>
+          </div>
+
+          <div class="row">
+            <button id="btn3RPS">Rock–Paper–Scissors</button>
+            <button id="btn3Coord">Coordination</button>
+            <button id="btn3Share">Copy share link</button>
+            <button id="btn3Reset">Reset</button>
+          </div>
+
+          <div class="hint">
+            Mixed Nash uses <b>support enumeration</b> (supports size 1–3) plus inequality verification.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>3×3 Nash + Diagnostics</h2>
+          <pre id="out3" class="mono out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tabCE">
+      <div class="grid2">
+        <div class="card">
+          <h2>Correlated Equilibrium (CE)</h2>
+          <p class="muted">
+            We solve a linear program over joint distributions <span class="mono">π(i,j)</span>:
+            <span class="mono">π ≥ 0</span>, <span class="mono">∑_{i,j} π(i,j)=1</span>, and incentive constraints for unilateral deviations.
+          </p>
+
+          <div class="row">
+            <label>Game
+              <select id="ceWhich">
+                <option value="2x2">Use 2×2</option>
+                <option value="3x3">Use 3×3</option>
+              </select>
+            </label>
+
+            <label>Objective
+              <select id="ceObj">
+                <option value="welfare_max">Maximize welfare (A+B)</option>
+                <option value="row_max">Maximize Row payoff (A)</option>
+                <option value="col_max">Maximize Col payoff (B)</option>
+                <option value="welfare_min">Minimize welfare (A+B)</option>
+              </select>
+            </label>
+
+            <button id="btnSolveCE">Solve CE (LP)</button>
+            <button id="btnCopyCE">Copy CE as JSON</button>
+          </div>
+
+          <div class="hint">
+            LP is solved in-browser via a small two-phase simplex implementation (handles equality and ≤ constraints).
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>CE Solution + Verification</h2>
+          <pre id="outCE" class="mono out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tabDyn">
+      <div class="card">
+        <h2>Evolutionary Dynamics + ESS (Symmetric 2×2)</h2>
+        <p class="muted">
+          Dynamics: continuous-time replicator ODE approximated with Euler steps.
+          ESS: computed when the game is symmetric (<span class="mono">B = Aᵀ</span>).
+        </p>
+
+        <div class="row">
+          <label>p0 (Row plays U) <input id="p0" type="number" min="0" max="1" step="0.01"></label>
+          <label>steps <input id="steps" type="number" min="10" max="20000" step="10"></label>
+          <label>dt <input id="dt" type="number" min="0.0005" max="0.2" step="0.0005"></label>
+        </div>
+
+        <div class="row">
+          <button id="btnDyn">Run replicator (2×2 symmetric)</button>
+          <button id="btnCopyDyn">Copy log</button>
+        </div>
+
+        <pre id="outDyn" class="mono out"></pre>
+      </div>
+    </section>
+
+    <section class="panel" id="tabReport">
+      <div class="grid2">
+        <div class="card">
+          <h2>Research Report Export</h2>
+          <p class="muted">
+            Generates a reproducible Markdown report: game specs, Nash equilibria, CE solution (welfare-max), verification inequalities,
+            welfare frontier (min/max welfare CE), and dynamics/ESS notes where applicable.
+          </p>
+
+          <div class="row">
+            <button id="btnGenReport">Generate report</button>
+            <button id="btnDownloadReport">Download .md</button>
+            <button id="btnCopyReport">Copy report</button>
+          </div>
+
+          <div class="hint">
+            Tip: Commit the generated report to GitHub next to the site code to make it look “paper-like”.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Report Preview (Markdown)</h2>
+          <pre id="outReport" class="mono out"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <small>Game Theory Core Toolkit • static deploy on Netlify • no build step</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
